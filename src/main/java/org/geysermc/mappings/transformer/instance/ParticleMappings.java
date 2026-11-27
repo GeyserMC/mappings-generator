@@ -44,6 +44,7 @@ public final class ParticleMappings {
             .transform(ParticleTypes.END_ROD, "endrod")
             .transform(ParticleTypes.EXPLOSION_EMITTER, "huge_explosion_emitter")
             .transform(ParticleTypes.EXPLOSION, "large_explosion")
+            .transform(ParticleTypes.FREEZING, "freezing_ambient")
             .transform(ParticleTypes.GUST, "wind_charged_emitter") // FIXME needs optional pack
             .transform(ParticleTypes.SMALL_GUST, "wind_charged_emitter")
             .transform(ParticleTypes.GUST_EMITTER_LARGE, "breeze_wind_explosion_emitter")
@@ -145,7 +146,6 @@ public final class ParticleMappings {
             .mapOutput(ParticleMapping::ofType)
 
             .transform(ParticleTypes.ITEM_SLIME, org.cloudburstmc.protocol.bedrock.data.ParticleType.SLIME)
-            .transform(ParticleTypes.ITEM_SNOWBALL, org.cloudburstmc.protocol.bedrock.data.ParticleType.SNOWBALL_POOF)
 
             // Cloudburst LevelEvent enum mappings (booo)
             .reset()

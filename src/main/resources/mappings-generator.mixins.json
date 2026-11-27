@@ -13,6 +13,8 @@
     "accessor.BlockEntityTypesAccessor",
     "accessor.EntityAccessor",
     "accessor.EntityTypesAccessor",
+    "accessor.GameRuleAccessor",
+    "accessor.IntegerArgumentAccessor",
     "accessor.MapColorAccessor",
     "accessor.PackGeneratorAccessor",
     "accessor.StatAccessor"

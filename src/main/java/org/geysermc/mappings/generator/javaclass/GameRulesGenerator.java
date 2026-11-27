@@ -1,7 +1,8 @@
 package org.geysermc.mappings.generator.javaclass;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.logging.LogUtils;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.PackOutput;
@@ -9,6 +10,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.gamerules.GameRule;
 import org.geysermc.mappings.generator.MappingsGenerator;
 import org.geysermc.mappings.FileType;
+import org.geysermc.mappings.mixin.accessor.GameRuleAccessor;
+import org.geysermc.mappings.mixin.accessor.IntegerArgumentAccessor;
 import org.geysermc.mappings.util.FieldConstructor;
 import org.geysermc.mappings.util.MappingsUtil;
 import org.slf4j.Logger;
@@ -52,14 +55,15 @@ public final class GameRulesGenerator extends MappingsGenerator<String> {
             constructor.addParameter("GameRuleCategory." + gameRule.category().getDescriptionId().getPath().toUpperCase(Locale.ROOT));
 
             // also add min/max for integer gamerules
-            if (gameRule.argument() instanceof IntegerArgumentType integerArgumentType) {
-                constructor.addParameter(integerArgumentType.getMinimum());
+            if (((GameRuleAccessor) (Object) gameRule).getArgument() instanceof IntegerArgument argument) {
+                MinMaxBounds.Bounds<Integer> bounds = ((IntegerArgumentAccessor) argument).getBounds();
 
-                int max = integerArgumentType.getMaximum();
-                if (max == Integer.MAX_VALUE) {
+                constructor.addParameter(bounds.min().orElseThrow());
+
+                if (bounds.max().isEmpty()) {
                     constructor.addParameter("Integer.MAX_VALUE");
                 } else {
-                    constructor.addParameter(integerArgumentType.getMaximum());
+                    constructor.addParameter(bounds.max().get());
                 }
             }
 

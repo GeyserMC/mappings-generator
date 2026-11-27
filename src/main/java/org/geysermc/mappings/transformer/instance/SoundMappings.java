@@ -45,7 +45,7 @@ import java.util.regex.Pattern;
 public final class SoundMappings {
     /// Sounds present in GeyserOptionalPack only.
     private static final List<SoundEvent> OPTIONAL_SOUNDS = List.of(
-            SoundEvents.FISHING_BOBBER_RETRIEVE,
+            SoundEvents.FISHING_BOBBER_RETRIEVE, SoundEvents.APPLY_EFFECT_FREEZING,
             SoundEvents.SULFUR_CUBE_SMALL_EAT, SoundEvents.PUFFER_FISH_BLOW_OUT,
             SoundEvents.BOAT_PADDLE_LAND, SoundEvents.PUFFER_FISH_BLOW_UP,
             SoundEvents.BOAT_PADDLE_WATER, SoundEvents.ZOMBIE_ATTACK_IRON_DOOR,
@@ -55,9 +55,9 @@ public final class SoundMappings {
             SoundEvents.PLAYER_BREATH, SoundEvents.SKELETON_HORSE_STEP_WATER,
             SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundEvents.ILLUSIONER_MIRROR_MOVE,
             SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundEvents.ILLUSIONER_PREPARE_MIRROR,
-            SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundEvents.CROP_PLANTED,
+            SoundEvents.UI_TOAST_CHALLENGE_COMPLETE.value(), SoundEvents.CROP_PLANTED.value(),
             SoundEvents.ARMOR_EQUIP_TURTLE.value(), SoundEvents.ZOMBIE_INFECT,
-            SoundEvents.BELL_RESONATE, SoundEvents.LILY_PAD_PLACE
+            SoundEvents.BELL_RESONATE, SoundEvents.LILY_PAD.placeSound().orElseThrow().value()
     );
 
     /// Java block sound name -> Bedrock block sound name
