@@ -1,10 +1,15 @@
 package org.geysermc.mappings.transformer.instance;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import org.geysermc.mappings.transformer.Transformer;
 import org.geysermc.mappings.transformer.Transformers;
+import org.geysermc.mappings.util.MappingsUtil;
 
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -21,6 +26,7 @@ import java.util.regex.Pattern;
 ///
 /// Since this class is so big, here's a table of contents to keep it clear for you:
 ///
+/// - {@link #OPTIONAL_SOUNDS}: sounds present in GeyserOptionalPack only.
 /// - {@link #BLOCK_NAMES}: Java -> Bedrock block sound names.
 /// - {@link #ENTITY_NAMES}: Java -> Bedrock entity sound names.
 /// - {@link #ENTITY_TYPES}: Java -> Bedrock entity sound types. Depends on the sound name.
@@ -35,7 +41,25 @@ import java.util.regex.Pattern;
 ///   - Entity sound transformers.
 ///   - Item sound transformers.
 ///   - Other sound transformers.
+///   - Optional sounds (in GeyserOptionalPack).
 public final class SoundMappings {
+    /// Sounds present in GeyserOptionalPack only.
+    private static final List<SoundEvent> OPTIONAL_SOUNDS = List.of(
+            SoundEvents.FISHING_BOBBER_RETRIEVE,
+            SoundEvents.SULFUR_CUBE_SMALL_EAT, SoundEvents.PUFFER_FISH_BLOW_OUT,
+            SoundEvents.BOAT_PADDLE_LAND, SoundEvents.PUFFER_FISH_BLOW_UP,
+            SoundEvents.BOAT_PADDLE_WATER, SoundEvents.ZOMBIE_ATTACK_IRON_DOOR,
+            SoundEvents.PUFFER_FISH_STING, SoundEvents.PLAYER_ATTACK_KNOCKBACK,
+            SoundEvents.PLAYER_ATTACK_SWEEP, SoundEvents.SKELETON_HORSE_AMBIENT_WATER,
+            SoundEvents.SKELETON_HORSE_GALLOP_WATER, SoundEvents.SKELETON_HORSE_JUMP_WATER,
+            SoundEvents.PLAYER_BREATH, SoundEvents.SKELETON_HORSE_STEP_WATER,
+            SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundEvents.ILLUSIONER_MIRROR_MOVE,
+            SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundEvents.ILLUSIONER_PREPARE_MIRROR,
+            SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundEvents.CROP_PLANTED,
+            SoundEvents.ARMOR_EQUIP_TURTLE.value(), SoundEvents.ZOMBIE_INFECT,
+            SoundEvents.BELL_RESONATE, SoundEvents.LILY_PAD_PLACE
+    );
+
     /// Java block sound name -> Bedrock block sound name
     private static final Transformer<String, String> BLOCK_NAMES = Transformer.of(builder -> builder
             .transform("chorus_flower", "chorusflower")
@@ -577,7 +601,15 @@ public final class SoundMappings {
             .maybeTryAll(Transformers.findAndReplace("ambient\\.underwater\\.loop\\.additions[\\w_.]*", "ambient.underwater.additions"))
             .maybeTryAll(Transformers.findAndReplace("event\\.mob_effect", "apply_effect"))
             .maybeTryAll(Transformers.findAndReplace("music\\.[a-z_]+\\.", "music.game."))
-            .maybeTryAll(Transformers.findAndReplace("music_disc\\.", "record.")));
+            .maybeTryAll(Transformers.findAndReplace("music_disc\\.", "record."))
+
+            // Sounds in GeyserOptionalPack
+            .root()
+            .flatMapInput(Transformers.registryElement(BuiltInRegistries.SOUND_EVENT))
+            .maybeTryAll(Transformers.<SoundEvent>filter(OPTIONAL_SOUNDS::contains)
+                    .maybeChain(Transformers.registryKey(BuiltInRegistries.SOUND_EVENT))
+                    .maybeMap(MappingsUtil::forOptionalPack)
+                    .maybeMap(Identifier::toString)));
 
     // You've reached the end. Yay!
 
