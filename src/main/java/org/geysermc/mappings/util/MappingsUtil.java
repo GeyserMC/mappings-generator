@@ -26,6 +26,7 @@ import java.util.stream.Stream;
 
 /// Holds utility methods used across the project
 public final class MappingsUtil {
+    public static final String GEYSER_OPTIONAL_PACK_NAMESPACE = "geyseropt";
     public static final CompoundTag EMPTY_TAG = new CompoundTag();
 
     /// @return a stream of all {@link Field}s in the given {@link Class} with the `public static final` modifiers
@@ -145,9 +146,12 @@ public final class MappingsUtil {
         return getModContainer().getMetadata().getCustomValue("geyser:human_bedrock_version").getAsString();
     }
 
-    /// Gets the `geyser:bedrock_data_sha` field from the FMJ
-    public static String getBedrockDataSha() {
-        return getModContainer().getMetadata().getCustomValue("geyser:bedrock_data_sha").getAsString();
+    public static Identifier forOptionalPack(String string) {
+        return Identifier.fromNamespaceAndPath(GEYSER_OPTIONAL_PACK_NAMESPACE, string);
+    }
+
+    public static Identifier forOptionalPack(Identifier identifier) {
+        return Identifier.fromNamespaceAndPath(GEYSER_OPTIONAL_PACK_NAMESPACE, identifier.getPath());
     }
 
     // thank you rainbow
