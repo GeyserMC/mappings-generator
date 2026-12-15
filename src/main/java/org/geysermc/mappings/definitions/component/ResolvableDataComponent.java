@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.util.StringRepresentable;
 
 public interface ResolvableDataComponent {
-
     MapCodec<ResolvableDataComponent> MAP_CODEC = Type.CODEC.dispatchMap(ResolvableDataComponent::type, type -> type.codec);
 
     Type type();
