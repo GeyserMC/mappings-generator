@@ -40,6 +40,12 @@ public record TypedResolvableDataComponent(DataComponentType<?> type, Resolvable
     public static List<List<TypedResolvableDataComponent>> collectAll() {
         List<ResolvableDataComponentType<?>> resolvableDataComponentTypes = new ArrayList<>(CUSTOM_RESOLVABLE_COMPONENTS);
         for (DataComponentType<?> componentType : BuiltInRegistries.DATA_COMPONENT_TYPE) {
+            if (componentType == DataComponents.DISPENSE_BEHAVIOR) {
+                // Serialises to NBT instead of using a proper stream codec
+                // Since it serialises to NBT using their identifier when a reference, we don't need to generate this one
+                continue;
+            }
+
             Codec<?> valueCodec = componentType.codec();
             if (valueCodec instanceof RegistryFixedCodec<?> || valueCodec instanceof RegistryFileCodec<?>) {
                 // These usually have Holders as values - if not then it'll just throw, and we can add an exception for it

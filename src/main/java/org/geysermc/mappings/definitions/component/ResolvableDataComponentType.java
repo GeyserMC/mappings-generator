@@ -15,8 +15,6 @@ public record ResolvableDataComponentType<T>(DataComponentType<T> type, Function
     // Can't automatically detect this until we have mixins
     private static final List<DataComponentType<?>> WALL_OF_SHAME = List.of(DataComponents.CHICKEN_VARIANT, DataComponents.DAMAGE_TYPE,
             DataComponents.BLOCK_TRANSFORMER, DataComponents.PROVIDES_POTTERY_PATTERN);
-    // Holder components which serialise to NBT instead of using a proper stream codec (we really should set up those mixins now)
-    private static final List<DataComponentType<?>> WALL_OF_SHAME_PART_2 = List.of(DataComponents.DISPENSE_BEHAVIOR);
 
     public static <T, R extends ResolvableDataComponent> ResolvableDataComponentType<T> of(DataComponentType<T> type, Function<T, R> dataGetter) {
         return new ResolvableDataComponentType<>(type, dataGetter.andThen(Optional::of));
@@ -26,7 +24,7 @@ public record ResolvableDataComponentType<T>(DataComponentType<T> type, Function
         return new ResolvableDataComponentType<>(type, value -> {
             Holder<R> holder = toHolder.apply(value);
             if (holder instanceof Holder.Reference<R> reference) {
-                return Optional.of(new HolderReferenceComponent(reference, allowsDirectOverNetwork, WALL_OF_SHAME_PART_2.contains(type)));
+                return Optional.of(new HolderReferenceComponent(reference, allowsDirectOverNetwork));
             }
             // Direct holders are encoded, well, directly, and loaded correctly by the base default component loader
             return Optional.empty();
