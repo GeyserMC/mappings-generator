@@ -49,9 +49,9 @@ public final class GameRulesGenerator extends MappingsGenerator<String> {
 
             FieldConstructor constructor = new FieldConstructor("GameRule", classType);
             constructor.declareFieldName(gameRule.getIdentifier().getPath().toUpperCase(Locale.ROOT));
+            constructor.addParameter(MappingsUtil.wrapInQuotes(key.getPath()));
 
             constructor.declareClassName("GameRule." + geyserType);
-            constructor.addParameter(MappingsUtil.wrapInQuotes(key.getPath()));
             constructor.addParameter("GameRuleCategory." + gameRule.category().getDescriptionId().getPath().toUpperCase(Locale.ROOT));
 
             // also add min/max for integer gamerules

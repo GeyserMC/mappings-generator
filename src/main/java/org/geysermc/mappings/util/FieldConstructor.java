@@ -18,29 +18,28 @@ public class FieldConstructor {
 
     public FieldConstructor declareFieldName(String name) {
         assert state == State.START;
-        builder.append(" ").append(name.toUpperCase(Locale.ROOT)).append(" = register(new ");
+        builder.append(" ").append(name.toUpperCase(Locale.ROOT)).append(" = register(");
         parenthesisLevel++;
         state = State.WAITING_FOR_CLASS_NAME;
         return this;
     }
 
     public FieldConstructor declareClassName(String name) {
-        assert state == State.WAITING_FOR_CLASS_NAME;
-        builder.append(name)
+        assert state == State.ADD_PARAMETERS;
+        builder.append("new ").append(name)
                 .append("(");
         parenthesisLevel++;
-        state = State.ADD_PARAMETERS;
         return this;
     }
 
     public FieldConstructor addParameter(String parameter) {
-        assert state == State.ADD_PARAMETERS;
+        assert state == State.ADD_PARAMETERS || state == State.WAITING_FOR_CLASS_NAME;
         builder.append(parameter).append(", ");
         return this;
     }
 
     public FieldConstructor addParameter(int parameter) {
-        assert state == State.ADD_PARAMETERS;
+        assert state == State.ADD_PARAMETERS || state == State.WAITING_FOR_CLASS_NAME;
         builder.append(parameter).append(", ");
         return this;
     }
