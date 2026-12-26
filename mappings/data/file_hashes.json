@@ -36,6 +36,7 @@
     "mcpl/javaclass/enum/ContainerType.java": -465655551,
     "mcpl/javaclass/enum/CustomStatistic.java": 173411750,
     "mcpl/javaclass/enum/Effect.java": -862805867,
+    "mcpl/javaclass/enum/EntityEventType.java": -69928545,
     "mcpl/javaclass/enum/LevelEventType.java": 1636396817,
     "mcpl/javaclass/enum/MapIconType.java": -825093595,
     "mcpl/javaclass/enum/ParticleType.java": -2015064296

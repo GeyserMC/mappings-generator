@@ -4,19 +4,23 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.entity.EntityEvent;
 import org.geysermc.mappings.generator.javaclass.EnumDataGenerator;
 import org.geysermc.mappings.generator.javaclass.MapColorsGenerator;
 import org.geysermc.mappings.generator.mcpl.BuiltinSoundGenerator;
 import org.geysermc.mappings.generator.mcpl.CustomStatisticGenerator;
 import org.geysermc.mappings.generator.mcpl.LevelEventTypeGenerator;
+import org.geysermc.mappings.mixin.accessor.ArrowAccessor;
 import org.geysermc.mappings.resources.BedrockSamples;
 import org.geysermc.mappings.transformer.Transformers;
 import org.geysermc.mappings.util.MappingsUtil;
 
+import java.lang.reflect.Field;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.Stream;
 
 /// Holds all generators generating a stub enum to a `.java` file, whether they use {@link EnumDataGenerator} or not.
 ///
@@ -33,6 +37,13 @@ public final class EnumDataGenerators {
                 .withFactory(mcplRegistry("Container Type", FileType.MCPL_CONTAINER_TYPE, BuiltInRegistries.MENU))
                 .withFactory(CustomStatisticGenerator::new)
                 .withFactory(mcplRegistry("Effect", FileType.MCPL_EFFECT, BuiltInRegistries.MOB_EFFECT))
+                .withFactory(EnumDataGenerator.factory("MCPL/Entity Event Type", FileType.MCPL_ENTITY_EVENT_TYPE,
+                        () -> Stream.concat(
+                                Stream.of("TIPPED_ARROW_EMIT_PARTICLES(" + ArrowAccessor.getEventPotionPuff() + ")"),
+                                MappingsUtil.listPublicConstants(EntityEvent.class)
+                                        .filter(field -> field.getType() == byte.class)
+                                        .map(field -> field.getName() + "(" + MappingsUtil.getConstant(EntityEvent.class, field, Field::getByte) + ")")),
+                        Function.identity()))
                 .withFactory(LevelEventTypeGenerator::new)
                 .withFactory(mcplRegistry("Map Icon Type", FileType.MCPL_MAP_ICON_TYPE, BuiltInRegistries.MAP_DECORATION_TYPE))
                 .withFactory(mcplRegistry("Particle Type", FileType.MCPL_PARTICLE_TYPE, BuiltInRegistries.PARTICLE_TYPE));

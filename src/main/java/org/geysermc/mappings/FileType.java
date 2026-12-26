@@ -67,6 +67,7 @@ public record FileType<T>(String path, Codec<T> codec, Type type, boolean manage
     public static final FileType<String> MCPL_CONTAINER_TYPE = enumClass("ContainerType").mcpl();
     public static final FileType<String> MCPL_CUSTOM_STATISTIC = enumClass("CustomStatistic").mcpl();
     public static final FileType<String> MCPL_EFFECT = enumClass("Effect").mcpl();
+    public static final FileType<String> MCPL_ENTITY_EVENT_TYPE = enumClass("EntityEventType").mcpl();
     public static final FileType<String> MCPL_LEVEL_EVENT_TYPE = enumClass("LevelEventType").mcpl();
     public static final FileType<String> MCPL_MAP_ICON_TYPE = enumClass("MapIconType").mcpl();
     public static final FileType<String> MCPL_PARTICLE_TYPE = enumClass("ParticleType").mcpl();

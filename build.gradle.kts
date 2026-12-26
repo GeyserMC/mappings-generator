@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "org.geysermc.mappings-generator"
-version = "3.0.0"
+version = "3.1.0"
 
 val targetJavaVersion = 25
 
