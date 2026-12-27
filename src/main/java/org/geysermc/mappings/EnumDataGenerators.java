@@ -10,9 +10,11 @@ import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemUseAnimation;
 import org.apache.commons.lang3.Strings;
 import org.geysermc.mappings.generator.javaclass.EnumDataGenerator;
 import org.geysermc.mappings.generator.javaclass.MapColorsGenerator;
@@ -25,6 +27,8 @@ import org.geysermc.mappings.transformer.Transformers;
 import org.geysermc.mappings.util.MappingsUtil;
 
 import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -59,6 +63,12 @@ public final class EnumDataGenerators {
                         Function.identity()))
                 .withFactory(EnumDataGenerator.factory("MCPL/Entity Type", FileType.MCPL_ENTITY_TYPE,
                         EnumDataGenerators::entityTypes, Function.identity()))
+                // Equipment packets use the slot ordinal. The equippable item component uses getId().
+                .withFactory(EnumDataGenerator.factory("MCPL/Equipment Slot", FileType.MCPL_EQUIPMENT_SLOT,
+                        EquipmentSlot.VALUES::stream, EnumDataGenerators::equipmentSlotName, slot -> Stream.of(slot.getId())))
+                .withFactory(EnumDataGenerator.factory("MCPL/Item Use Animation", FileType.MCPL_ITEM_USE_ANIMATION,
+                        () -> Arrays.stream(ItemUseAnimation.values()).sorted(Comparator.comparingInt(ItemUseAnimation::getId)),
+                        ItemUseAnimation::name))
                 .withFactory(LevelEventTypeGenerator::new)
                 .withFactory(mcplRegistry("Map Icon Type", FileType.MCPL_MAP_ICON_TYPE, BuiltInRegistries.MAP_DECORATION_TYPE))
                 .withFactory(mcplRegistry("Particle Type", FileType.MCPL_PARTICLE_TYPE, BuiltInRegistries.PARTICLE_TYPE))
@@ -100,6 +110,18 @@ public final class EnumDataGenerators {
 
         return BuiltInRegistries.ENTITY_TYPE.listElements()
                 .map(holder -> constantName(holder) + (projectiles.contains(holder.value()) ? "(true)" : ""));
+    }
+
+    private static String equipmentSlotName(EquipmentSlot slot) {
+        return switch (slot) {
+            case MAINHAND -> "MAIN_HAND";
+            case OFFHAND -> "OFF_HAND";
+            case FEET -> "BOOTS";
+            case LEGS -> "LEGGINGS";
+            case CHEST -> "CHESTPLATE";
+            case HEAD -> "HELMET";
+            default -> slot.name();
+        };
     }
 
     private static BiFunction<PackOutput, CompletableFuture<BedrockSamples>, EnumDataGenerator> interactiveTags() {

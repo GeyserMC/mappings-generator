@@ -110,6 +110,8 @@ The generator generates the following data:
     - `Effect.java`, an enum listing all of Minecraft Java's mob effects.
     - `EntityEventType.java`, an enum that lists Minecraft Java entity events and their IDs.
     - `EntityType.java`, an enum that lists entity types in registry order and marks projectiles.
+    - `EquipmentSlot.java`, an enum that lists equipment slots in declaration order with their MCPL names and network IDs.
+    - `ItemUseAnimation.java`, the constants for `Consumable.ItemUseAnimation` in network ID order.
     - `LevelEventType.java`, an enum listing all of Minecraft Java's level events.
     - `MapIconType.java`, an enum listing all of Minecraft Java's map icon types.
     - `ParticleType.java`, an enum listing all of Minecraft Java's particle types.

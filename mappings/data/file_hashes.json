@@ -39,6 +39,8 @@
     "mcpl/javaclass/enum/Effect.java": -862805867,
     "mcpl/javaclass/enum/EntityEventType.java": -69928545,
     "mcpl/javaclass/enum/EntityType.java": 1552293182,
+    "mcpl/javaclass/enum/EquipmentSlot.java": -2051332470,
+    "mcpl/javaclass/enum/ItemUseAnimation.java": -348844883,
     "mcpl/javaclass/enum/LevelEventType.java": 1636396817,
     "mcpl/javaclass/enum/MapIconType.java": -825093595,
     "mcpl/javaclass/enum/ParticleType.java": -2015064296,
