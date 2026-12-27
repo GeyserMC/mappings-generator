@@ -107,6 +107,7 @@ The generator generates the following data:
     - `ContainerType.java`, an enum listing all of Minecraft Java's menu types.
     - `CustomStatistic.java`, an enum listing all of Minecraft Java's custom statistics.
     - `Effect.java`, an enum listing all of Minecraft Java's mob effects.
+    - `EntityEventType.java`, an enum that lists Minecraft Java entity events and their IDs.
     - `LevelEventType.java`, an enum listing all of Minecraft Java's level events.
     - `MapIconType.java`, an enum listing all of Minecraft Java's map icon types.
     - `ParticleType.java`, an enum listing all of Minecraft Java's particle types.
