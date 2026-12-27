@@ -46,6 +46,7 @@ import java.util.stream.Stream;
 ///
 /// Since these type of generators are fairly common, they're kept in this separate class.
 public final class EnumDataGenerators {
+    public static final String ARROW_POTION_PUFF_EVENT = "EVENT_POTION_PUFF";
 
     private EnumDataGenerators() {}
 
@@ -61,7 +62,7 @@ public final class EnumDataGenerators {
                 .withFactory(mcplRegistry("Effect", FileType.MCPL_EFFECT, BuiltInRegistries.MOB_EFFECT))
                 .withFactory(EnumDataGenerator.factory("MCPL/Entity Event Type", FileType.MCPL_ENTITY_EVENT_TYPE,
                         () -> Stream.concat(
-                                Stream.of("TIPPED_ARROW_EMIT_PARTICLES(" + ArrowAccessor.getEventPotionPuff() + ")"),
+                                Stream.of(ARROW_POTION_PUFF_EVENT + "(" + ArrowAccessor.getEventPotionPuff() + ")"),
                                 MappingsUtil.listPublicConstants(EntityEvent.class)
                                         .filter(field -> field.getType() == byte.class)
                                         .map(field -> field.getName() + "(" + MappingsUtil.getConstant(EntityEvent.class, field, Field::getByte) + ")")),
