@@ -41,6 +41,8 @@
     "mcpl/javaclass/enum/EntityType.java": 1552293182,
     "mcpl/javaclass/enum/LevelEventType.java": 1636396817,
     "mcpl/javaclass/enum/MapIconType.java": -825093595,
-    "mcpl/javaclass/enum/ParticleType.java": -2015064296
+    "mcpl/javaclass/enum/ParticleType.java": -2015064296,
+    "mcpl/javaclass/enum/PlayerAction.java": 1860329925,
+    "mcpl/javaclass/enum/SuggestionType.java": 761884980
   }
 }

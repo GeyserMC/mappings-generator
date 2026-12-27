@@ -113,6 +113,8 @@ The generator generates the following data:
     - `LevelEventType.java`, an enum listing all of Minecraft Java's level events.
     - `MapIconType.java`, an enum listing all of Minecraft Java's map icon types.
     - `ParticleType.java`, an enum listing all of Minecraft Java's particle types.
+    - `PlayerAction.java`, an enum that lists the actions from `ServerboundPlayerActionPacket` in declaration order.
+    - `SuggestionType.java`, an enum that lists command suggestion types in registry order.
     - `ClientboundBlockEventPacket.java`, a list of constants used for identifying Minecraft Java's block events.
 - Data-driven registry data used in MCPL:
     - `networkCodec.nbt`, containing registry data for all of Minecraft Java's network-synced registries.

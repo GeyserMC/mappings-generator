@@ -73,6 +73,8 @@ public record FileType<T>(String path, Codec<T> codec, Type type, boolean manage
     public static final FileType<String> MCPL_LEVEL_EVENT_TYPE = enumClass("LevelEventType").mcpl();
     public static final FileType<String> MCPL_MAP_ICON_TYPE = enumClass("MapIconType").mcpl();
     public static final FileType<String> MCPL_PARTICLE_TYPE = enumClass("ParticleType").mcpl();
+    public static final FileType<String> MCPL_PLAYER_ACTION = enumClass("PlayerAction").mcpl();
+    public static final FileType<String> MCPL_SUGGESTION_TYPE = enumClass("SuggestionType").mcpl();
 
     // MCPL
     public static final FileType<String> MCPL_BLOCK_EVENT = javaClass("ClientboundBlockEventPacket").mcpl();

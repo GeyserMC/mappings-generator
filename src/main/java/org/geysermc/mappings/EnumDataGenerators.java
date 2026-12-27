@@ -6,6 +6,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
@@ -60,7 +61,10 @@ public final class EnumDataGenerators {
                         EnumDataGenerators::entityTypes, Function.identity()))
                 .withFactory(LevelEventTypeGenerator::new)
                 .withFactory(mcplRegistry("Map Icon Type", FileType.MCPL_MAP_ICON_TYPE, BuiltInRegistries.MAP_DECORATION_TYPE))
-                .withFactory(mcplRegistry("Particle Type", FileType.MCPL_PARTICLE_TYPE, BuiltInRegistries.PARTICLE_TYPE));
+                .withFactory(mcplRegistry("Particle Type", FileType.MCPL_PARTICLE_TYPE, BuiltInRegistries.PARTICLE_TYPE))
+                .withFactory(EnumDataGenerator.rawEnumFactory("MCPL/Player Action", FileType.MCPL_PLAYER_ACTION,
+                        ServerboundPlayerActionPacket.Action::values))
+                .withFactory(mcplRegistry("Suggestion Type", FileType.MCPL_SUGGESTION_TYPE, BuiltInRegistries.COMMAND_SUGGESTION_TYPE));
     }
 
     public static ProviderGroup.Builder enums(ProviderGroup.Builder builder) {
