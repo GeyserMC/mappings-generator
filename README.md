@@ -101,6 +101,7 @@ A few notes:
 The generator generates the following data:
 
 - Various stub classes used in MCPL:
+    - `AttributeType.java`, the constants for `AttributeType.Builtin` with each attribute's identifier, default value, minimum and maximum.
     - `BlockEntityType.java`, an enum listing all of Minecraft Java's block entity types.
     - `BuiltinSound.java`, an enum listing all of Minecraft Java's built-in sound events.
     - `CommandParser.java`, an enum listing all of Minecraft Java's command argument parsers.
@@ -108,6 +109,7 @@ The generator generates the following data:
     - `CustomStatistic.java`, an enum listing all of Minecraft Java's custom statistics.
     - `Effect.java`, an enum listing all of Minecraft Java's mob effects.
     - `EntityEventType.java`, an enum that lists Minecraft Java entity events and their IDs.
+    - `EntityType.java`, an enum that lists entity types in registry order and marks projectiles.
     - `LevelEventType.java`, an enum listing all of Minecraft Java's level events.
     - `MapIconType.java`, an enum listing all of Minecraft Java's map icon types.
     - `ParticleType.java`, an enum listing all of Minecraft Java's particle types.

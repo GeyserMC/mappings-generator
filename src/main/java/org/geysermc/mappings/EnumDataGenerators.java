@@ -1,10 +1,18 @@
 package org.geysermc.mappings;
 
+import com.google.common.reflect.TypeToken;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.entity.EntityEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
+import net.minecraft.world.entity.projectile.Projectile;
+import org.apache.commons.lang3.Strings;
 import org.geysermc.mappings.generator.javaclass.EnumDataGenerator;
 import org.geysermc.mappings.generator.javaclass.MapColorsGenerator;
 import org.geysermc.mappings.generator.mcpl.BuiltinSoundGenerator;
@@ -17,9 +25,11 @@ import org.geysermc.mappings.util.MappingsUtil;
 
 import java.lang.reflect.Field;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /// Holds all generators generating a stub enum to a `.java` file, whether they use {@link EnumDataGenerator} or not.
@@ -31,7 +41,9 @@ public final class EnumDataGenerators {
 
     // These are all alphabetically ordered after their FileType counterparts, please keep it that way.
     public static ProviderGroup.Builder mcpl(ProviderGroup.Builder builder) {
-        return builder.withFactory(mcplRegistry("Block Entity Type", FileType.MCPL_BLOCK_ENTITY_TYPE, BuiltInRegistries.BLOCK_ENTITY_TYPE))
+        return builder.withFactory(EnumDataGenerator.factory("MCPL/Attribute Type", FileType.MCPL_ATTRIBUTE_TYPE,
+                        BuiltInRegistries.ATTRIBUTE::listElements, EnumDataGenerators::constantName, EnumDataGenerators::attributeArguments))
+                .withFactory(mcplRegistry("Block Entity Type", FileType.MCPL_BLOCK_ENTITY_TYPE, BuiltInRegistries.BLOCK_ENTITY_TYPE))
                 .withFactory(BuiltinSoundGenerator::new)
                 .withFactory(mcplRegistry("Command Parser", FileType.MCPL_COMMAND_PARSER, BuiltInRegistries.COMMAND_ARGUMENT_TYPE))
                 .withFactory(mcplRegistry("Container Type", FileType.MCPL_CONTAINER_TYPE, BuiltInRegistries.MENU))
@@ -44,6 +56,8 @@ public final class EnumDataGenerators {
                                         .filter(field -> field.getType() == byte.class)
                                         .map(field -> field.getName() + "(" + MappingsUtil.getConstant(EntityEvent.class, field, Field::getByte) + ")")),
                         Function.identity()))
+                .withFactory(EnumDataGenerator.factory("MCPL/Entity Type", FileType.MCPL_ENTITY_TYPE,
+                        EnumDataGenerators::entityTypes, Function.identity()))
                 .withFactory(LevelEventTypeGenerator::new)
                 .withFactory(mcplRegistry("Map Icon Type", FileType.MCPL_MAP_ICON_TYPE, BuiltInRegistries.MAP_DECORATION_TYPE))
                 .withFactory(mcplRegistry("Particle Type", FileType.MCPL_PARTICLE_TYPE, BuiltInRegistries.PARTICLE_TYPE));
@@ -54,6 +68,34 @@ public final class EnumDataGenerators {
                         Registries.ENCHANTMENT, FileType.BEDROCK_ENCHANTMENTS, Transformers.ENCHANTMENTS))
                 .withSamplesFactory(EnumDataGenerators.interactiveTags())
                 .withFactory(MapColorsGenerator::new);
+    }
+
+    private static String constantName(Holder.Reference<?> holder) {
+        return holder.key().identifier().getPath().toUpperCase(Locale.ROOT);
+    }
+
+    private static Stream<Object> attributeArguments(Holder.Reference<Attribute> holder) {
+        if (!(holder.value() instanceof RangedAttribute attribute)) {
+            throw new IllegalStateException("Expected a ranged attribute for " + holder.key().identifier());
+        }
+        return Stream.of(MappingsUtil.wrapInQuotes(holder.key().identifier().toString()),
+                attributeValue(attribute.getDefaultValue()), attributeValue(attribute.getMinValue()), attributeValue(attribute.getMaxValue()));
+    }
+
+    private static String attributeValue(double value) {
+        return Strings.CS.removeEnd(Double.toString(value), ".0");
+    }
+
+    private static Stream<String> entityTypes() {
+        // EntityType.getBaseClass() always returns Entity.class. The fields on EntityTypes retain the concrete classes.
+        TypeToken<EntityType<? extends Projectile>> projectileType = new TypeToken<>() {};
+        Set<EntityType<?>> projectiles = MappingsUtil.listPublicConstants(EntityTypes.class)
+                .filter(field -> projectileType.isSupertypeOf(field.getGenericType()))
+                .map(field -> MappingsUtil.<EntityType<?>>getConstant(EntityTypes.class, field))
+                .collect(Collectors.toSet());
+
+        return BuiltInRegistries.ENTITY_TYPE.listElements()
+                .map(holder -> constantName(holder) + (projectiles.contains(holder.value()) ? "(true)" : ""));
     }
 
     private static BiFunction<PackOutput, CompletableFuture<BedrockSamples>, EnumDataGenerator> interactiveTags() {
