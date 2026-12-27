@@ -1,11 +1,15 @@
 package org.geysermc.mappings;
 
 import com.google.common.reflect.TypeToken;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.network.codec.EnumStreamCodec;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
@@ -15,6 +19,8 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.scores.TeamColor;
 import org.apache.commons.lang3.Strings;
 import org.geysermc.mappings.generator.javaclass.EnumDataGenerator;
 import org.geysermc.mappings.generator.javaclass.MapColorsGenerator;
@@ -27,14 +33,13 @@ import org.geysermc.mappings.transformer.Transformers;
 import org.geysermc.mappings.util.MappingsUtil;
 
 import java.lang.reflect.Field;
-import java.util.Arrays;
-import java.util.Comparator;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 /// Holds all generators generating a stub enum to a `.java` file, whether they use {@link EnumDataGenerator} or not.
@@ -65,16 +70,20 @@ public final class EnumDataGenerators {
                         EnumDataGenerators::entityTypes, Function.identity()))
                 // Equipment packets use the slot ordinal. The equippable item component uses getId().
                 .withFactory(EnumDataGenerator.factory("MCPL/Equipment Slot", FileType.MCPL_EQUIPMENT_SLOT,
-                        EquipmentSlot.VALUES::stream, EnumDataGenerators::equipmentSlotName, slot -> Stream.of(slot.getId())))
-                .withFactory(EnumDataGenerator.factory("MCPL/Item Use Animation", FileType.MCPL_ITEM_USE_ANIMATION,
-                        () -> Arrays.stream(ItemUseAnimation.values()).sorted(Comparator.comparingInt(ItemUseAnimation::getId)),
-                        ItemUseAnimation::name))
+                        EquipmentSlot.VALUES::stream, EquipmentSlot::name, slot -> Stream.of(slot.getId())))
+                .withFactory(mcplEnumById("Item Use Animation", FileType.MCPL_ITEM_USE_ANIMATION,
+                        ItemUseAnimation.class, ItemUseAnimation.STREAM_CODEC))
                 .withFactory(LevelEventTypeGenerator::new)
                 .withFactory(mcplRegistry("Map Icon Type", FileType.MCPL_MAP_ICON_TYPE, BuiltInRegistries.MAP_DECORATION_TYPE))
                 .withFactory(mcplRegistry("Particle Type", FileType.MCPL_PARTICLE_TYPE, BuiltInRegistries.PARTICLE_TYPE))
+                .withFactory(mcplEnumById("Path Type", FileType.MCPL_PATH_TYPE, PathType.class, PathType.STREAM_CODEC))
                 .withFactory(EnumDataGenerator.rawEnumFactory("MCPL/Player Action", FileType.MCPL_PLAYER_ACTION,
                         ServerboundPlayerActionPacket.Action::values))
-                .withFactory(mcplRegistry("Suggestion Type", FileType.MCPL_SUGGESTION_TYPE, BuiltInRegistries.COMMAND_SUGGESTION_TYPE));
+                .withFactory(EnumDataGenerator.rawEnumFactory("MCPL/Player List Entry Action", FileType.MCPL_PLAYER_LIST_ENTRY_ACTION,
+                        ClientboundPlayerInfoUpdatePacket.Action::values))
+                .withFactory(mcplRegistry("Recipe Slot Type", FileType.MCPL_RECIPE_SLOT_TYPE, BuiltInRegistries.SLOT_DISPLAY))
+                .withFactory(mcplRegistry("Suggestion Type", FileType.MCPL_SUGGESTION_TYPE, BuiltInRegistries.COMMAND_SUGGESTION_TYPE))
+                .withFactory(mcplEnumById("Team Color", FileType.MCPL_TEAM_COLOR, TeamColor.class, TeamColor.STREAM_CODEC));
     }
 
     public static ProviderGroup.Builder enums(ProviderGroup.Builder builder) {
@@ -112,18 +121,6 @@ public final class EnumDataGenerators {
                 .map(holder -> constantName(holder) + (projectiles.contains(holder.value()) ? "(true)" : ""));
     }
 
-    private static String equipmentSlotName(EquipmentSlot slot) {
-        return switch (slot) {
-            case MAINHAND -> "MAIN_HAND";
-            case OFFHAND -> "OFF_HAND";
-            case FEET -> "BOOTS";
-            case LEGS -> "LEGGINGS";
-            case CHEST -> "CHESTPLATE";
-            case HEAD -> "HELMET";
-            default -> slot.name();
-        };
-    }
-
     private static BiFunction<PackOutput, CompletableFuture<BedrockSamples>, EnumDataGenerator> interactiveTags() {
         // Little crazy this one
         return EnumDataGenerator.samplesFactory("Interactive Tags", FileType.INTERACTIVE_TAG,
@@ -131,6 +128,15 @@ public final class EnumDataGenerators {
                         .filter(key -> key.startsWith("action.interact."))
                         .map(key -> key.replace("action.interact.", "")
                                 .replace(".", "_").toUpperCase(Locale.ROOT) + "(" + MappingsUtil.wrapInQuotes(key) + ")"));
+    }
+
+    private static <E extends Enum<E>> Function<PackOutput, EnumDataGenerator> mcplEnumById(String name, FileType<String> fileType,
+                                                                                            Class<E> type, StreamCodec<ByteBuf, E> codec) {
+        if (!(codec instanceof EnumStreamCodec<E> enumCodec)) {
+            throw new IllegalStateException("Expected an enum codec for " + type.getName());
+        }
+        return EnumDataGenerator.factory("MCPL/" + name, fileType,
+                () -> IntStream.range(0, type.getEnumConstants().length).mapToObj(enumCodec::byId), Enum::name);
     }
 
     private static Function<PackOutput, EnumDataGenerator> mcplRegistry(String name, FileType<String> fileType, Registry<?> registry) {

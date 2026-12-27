@@ -39,12 +39,16 @@
     "mcpl/javaclass/enum/Effect.java": -862805867,
     "mcpl/javaclass/enum/EntityEventType.java": -69928545,
     "mcpl/javaclass/enum/EntityType.java": 1552293182,
-    "mcpl/javaclass/enum/EquipmentSlot.java": -2051332470,
+    "mcpl/javaclass/enum/EquipmentSlot.java": 1747494365,
     "mcpl/javaclass/enum/ItemUseAnimation.java": -348844883,
     "mcpl/javaclass/enum/LevelEventType.java": 1636396817,
     "mcpl/javaclass/enum/MapIconType.java": -825093595,
     "mcpl/javaclass/enum/ParticleType.java": -2015064296,
+    "mcpl/javaclass/enum/PathType.java": -922374939,
     "mcpl/javaclass/enum/PlayerAction.java": 1860329925,
-    "mcpl/javaclass/enum/SuggestionType.java": 761884980
+    "mcpl/javaclass/enum/PlayerListEntryAction.java": -854858441,
+    "mcpl/javaclass/enum/RecipeSlotType.java": -1002032324,
+    "mcpl/javaclass/enum/SuggestionType.java": 761884980,
+    "mcpl/javaclass/enum/TeamColor.java": -271140772
   }
 }

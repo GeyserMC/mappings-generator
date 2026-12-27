@@ -110,13 +110,17 @@ The generator generates the following data:
     - `Effect.java`, an enum listing all of Minecraft Java's mob effects.
     - `EntityEventType.java`, an enum that lists Minecraft Java entity events and their IDs.
     - `EntityType.java`, an enum that lists entity types in registry order and marks projectiles.
-    - `EquipmentSlot.java`, an enum that lists equipment slots in declaration order with their MCPL names and network IDs.
+    - `EquipmentSlot.java`, an enum that lists Minecraft Java's equipment slots in declaration order with their network IDs.
     - `ItemUseAnimation.java`, the constants for `Consumable.ItemUseAnimation` in network ID order.
     - `LevelEventType.java`, an enum listing all of Minecraft Java's level events.
     - `MapIconType.java`, an enum listing all of Minecraft Java's map icon types.
     - `ParticleType.java`, an enum listing all of Minecraft Java's particle types.
+    - `PathType.java`, the constants for `DebugPathInfo.PathType` in network ID order.
     - `PlayerAction.java`, an enum that lists the actions from `ServerboundPlayerActionPacket` in declaration order.
+    - `PlayerListEntryAction.java`, an enum that lists player list actions in the order of their bits in the update packet.
+    - `RecipeSlotType.java`, an enum that lists recipe slot display types in registry order.
     - `SuggestionType.java`, an enum that lists command suggestion types in registry order.
+    - `TeamColor.java`, an enum that lists scoreboard team colors in network ID order.
     - `ClientboundBlockEventPacket.java`, a list of constants used for identifying Minecraft Java's block events.
 - Data-driven registry data used in MCPL:
     - `networkCodec.nbt`, containing registry data for all of Minecraft Java's network-synced registries.
