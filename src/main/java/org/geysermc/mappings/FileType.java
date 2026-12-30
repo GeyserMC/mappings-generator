@@ -61,16 +61,37 @@ public record FileType<T>(String path, Codec<T> codec, Type type, boolean manage
     // These are alphabetically sorted within their groups, please keep it that way!!
 
     // MCPL - enums
+    public static final FileType<String> MCPL_ANIMATION = enumClass("Animation").mcpl();
+    public static final FileType<String> MCPL_ATTRIBUTE_TYPE = enumClass("AttributeType").mcpl();
     public static final FileType<String> MCPL_BLOCK_ENTITY_TYPE = enumClass("BlockEntityType").mcpl();
+    public static final FileType<String> MCPL_BREWING_STAND_PROPERTY = enumClass("BrewingStandProperty").mcpl();
     public static final FileType<String> MCPL_BUILTIN_SOUND = enumClass("BuiltinSound").mcpl();
+    public static final FileType<String> MCPL_CHAT_TYPE_DECORATION_PARAMETER = enumClass("ChatTypeDecorationParameter").mcpl();
+    public static final FileType<String> MCPL_CLIENT_COMMAND = enumClass("ClientCommand").mcpl();
+    public static final FileType<String> MCPL_COLLISION_RULE = enumClass("CollisionRule").mcpl();
     public static final FileType<String> MCPL_COMMAND_PARSER = enumClass("CommandParser").mcpl();
     public static final FileType<String> MCPL_CONTAINER_TYPE = enumClass("ContainerType").mcpl();
     public static final FileType<String> MCPL_CUSTOM_STATISTIC = enumClass("CustomStatistic").mcpl();
     public static final FileType<String> MCPL_EFFECT = enumClass("Effect").mcpl();
     public static final FileType<String> MCPL_ENTITY_EVENT_TYPE = enumClass("EntityEventType").mcpl();
+    public static final FileType<String> MCPL_ENTITY_TYPE = enumClass("EntityType").mcpl();
+    public static final FileType<String> MCPL_EQUIPMENT_SLOT = enumClass("EquipmentSlot").mcpl();
+    public static final FileType<String> MCPL_EQUIPMENT_SLOT_GROUP = enumClass("EquipmentSlotGroup").mcpl();
+    public static final FileType<String> MCPL_GAME_EVENT = enumClass("GameEvent").mcpl();
+    public static final FileType<String> MCPL_HEIGHTMAP_TYPES = enumClass("HeightmapTypes").mcpl();
+    public static final FileType<String> MCPL_ITEM_USE_ANIMATION = enumClass("ItemUseAnimation").mcpl();
     public static final FileType<String> MCPL_LEVEL_EVENT_TYPE = enumClass("LevelEventType").mcpl();
     public static final FileType<String> MCPL_MAP_ICON_TYPE = enumClass("MapIconType").mcpl();
+    public static final FileType<String> MCPL_NAME_TAG_VISIBILITY = enumClass("NameTagVisibility").mcpl();
     public static final FileType<String> MCPL_PARTICLE_TYPE = enumClass("ParticleType").mcpl();
+    public static final FileType<String> MCPL_PATH_TYPE = enumClass("PathType").mcpl();
+    public static final FileType<String> MCPL_PLAYER_ACTION = enumClass("PlayerAction").mcpl();
+    public static final FileType<String> MCPL_PLAYER_LIST_ENTRY_ACTION = enumClass("PlayerListEntryAction").mcpl();
+    public static final FileType<String> MCPL_PLAYER_STATE = enumClass("PlayerState").mcpl();
+    public static final FileType<String> MCPL_RECIPE_SLOT_TYPE = enumClass("RecipeSlotType").mcpl();
+    public static final FileType<String> MCPL_SOUND_CATEGORY = enumClass("SoundCategory").mcpl();
+    public static final FileType<String> MCPL_SUGGESTION_TYPE = enumClass("SuggestionType").mcpl();
+    public static final FileType<String> MCPL_TEAM_COLOR = enumClass("TeamColor").mcpl();
 
     // MCPL
     public static final FileType<String> MCPL_BLOCK_EVENT = javaClass("ClientboundBlockEventPacket").mcpl();
