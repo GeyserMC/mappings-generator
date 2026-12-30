@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.PackOutput;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -16,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-public final class ParticleDustColorsGenerator extends MappingsGenerator<List<List<Float>>> {
+public final class ParticleDustColorsGenerator extends MappingsGenerator<List<Integer>> {
 
     public ParticleDustColorsGenerator(PackOutput output) {
         super(output, FileType.PARTICLE_DUST_COLORS);
@@ -25,7 +26,7 @@ public final class ParticleDustColorsGenerator extends MappingsGenerator<List<Li
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         BlockColors colors = BlockColors.createDefault();
-        List<List<Float>> colours = new ArrayList<>();
+        List<Integer> colours = new ArrayList<>();
         for (BlockState state : Block.BLOCK_STATE_REGISTRY) {
             colours.add(computeColorForState(colors, state));
         }
@@ -38,9 +39,9 @@ public final class ParticleDustColorsGenerator extends MappingsGenerator<List<Li
     }
 
     // Code adjusted from Mojang's FallingDustParticle#createParticle (need to replace ClientLevel with BlockAndTintGetter.EMPTY)
-    private static List<Float> computeColorForState(BlockColors colors, BlockState state) {
+    private static int computeColorForState(BlockColors colors, BlockState state) {
         if (!state.isAir() && state.getRenderShape() == RenderShape.INVISIBLE) {
-            return List.of();
+            return ARGB.white(255);
         }
 
         BlockPos pos = new BlockPos(0, 0, 0);
@@ -59,6 +60,6 @@ public final class ParticleDustColorsGenerator extends MappingsGenerator<List<Li
         float r = (tintColor >> 16 & 0xFF) / 255.0F;
         float g = (tintColor >> 8 & 0xFF) / 255.0F;
         float b = (tintColor & 0xFF) / 255.0F;
-        return List.of(r, g, b);
+        return ARGB.colorFromFloat(1.0F, r, g, b);
     }
 }
