@@ -101,15 +101,37 @@ A few notes:
 The generator generates the following data:
 
 - Various stub classes used in MCPL:
+    - `Animation.java`, the animation actions from `ClientboundAnimatePacket` in network ID order.
+    - `AttributeType.java`, the constants for `AttributeType.Builtin` with each attribute's identifier, default value, minimum and maximum.
     - `BlockEntityType.java`, an enum listing all of Minecraft Java's block entity types.
+    - `BrewingStandProperty.java`, the `DATA_` properties from `BrewingStandBlockEntity` in property ID order.
     - `BuiltinSound.java`, an enum listing all of Minecraft Java's built-in sound events.
+    - `ChatTypeDecorationParameter.java`, the constants for `ChatTypeDecoration.Parameter` in alphabetical order with their network IDs.
+    - `ClientCommand.java`, the actions from `ServerboundClientCommandPacket` in declaration order.
+    - `CollisionRule.java`, the scoreboard team collision rules in network ID order.
     - `CommandParser.java`, an enum listing all of Minecraft Java's command argument parsers.
     - `ContainerType.java`, an enum listing all of Minecraft Java's menu types.
     - `CustomStatistic.java`, an enum listing all of Minecraft Java's custom statistics.
     - `Effect.java`, an enum listing all of Minecraft Java's mob effects.
+    - `EntityEventType.java`, an enum that lists Minecraft Java entity events and their IDs.
+    - `EntityType.java`, an enum that lists entity types in registry order and marks projectiles.
+    - `EquipmentSlot.java`, an enum that lists Minecraft Java's equipment slots in declaration order with their network IDs.
+    - `EquipmentSlotGroup.java`, the constants for `ItemAttributeModifiers.EquipmentSlotGroup` in network ID order.
+    - `GameEvent.java`, the game events from `ClientboundGameEventPacket` in network ID order.
+    - `HeightmapTypes.java`, the heightmap types in network ID order and whether each is used only during world generation.
+    - `ItemUseAnimation.java`, the constants for `Consumable.ItemUseAnimation` in network ID order.
     - `LevelEventType.java`, an enum listing all of Minecraft Java's level events.
     - `MapIconType.java`, an enum listing all of Minecraft Java's map icon types.
+    - `NameTagVisibility.java`, the scoreboard team name tag visibility rules in network ID order.
     - `ParticleType.java`, an enum listing all of Minecraft Java's particle types.
+    - `PathType.java`, the constants for `DebugPathInfo.PathType` in network ID order.
+    - `PlayerAction.java`, an enum that lists the actions from `ServerboundPlayerActionPacket` in declaration order.
+    - `PlayerListEntryAction.java`, an enum that lists player list actions in the order of their bits in the update packet.
+    - `PlayerState.java`, the actions from `ServerboundPlayerCommandPacket` in declaration order.
+    - `RecipeSlotType.java`, an enum that lists recipe slot display types in registry order.
+    - `SoundCategory.java`, the sound categories from `SoundSource` in declaration order.
+    - `SuggestionType.java`, an enum that lists command suggestion types in registry order.
+    - `TeamColor.java`, an enum that lists scoreboard team colors in network ID order.
     - `ClientboundBlockEventPacket.java`, a list of constants used for identifying Minecraft Java's block events.
 - Data-driven registry data used in MCPL:
     - `networkCodec.nbt`, containing registry data for all of Minecraft Java's network-synced registries.
@@ -137,6 +159,7 @@ The generator generates the following data:
     - `items.json`: a map from Minecraft Java item to its respective Bedrock item (with some additional data).
     - `map_decorations.json`: a map from Minecraft Java map decoration type to its respective Bedrock type (optionally with an ARGB colour to apply).
     - `particles.json`: a map from Minecraft Java particle to its respective Bedrock identifier or event type.
+    - `particle_dust_colors.json`: an array of colours (represented as array of 3 floats, RGB), one for each block state's `minecraft:falling_dust` particle.
     - `resolvable_item_data_components.json`: listing default data components for all of Minecraft Java's items, for components that hold data-driven content.
     - `sounds.json`: a map from Minecraft Java sound to its respective Bedrock identifier or event type.
     - `util.json`: holding various small data exported from Minecraft Java.

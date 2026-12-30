@@ -85,8 +85,12 @@ public final class SoundMappingsGenerator extends MappingsGenerator<Map<SoundEve
                         }
                     }
 
-                    int mapped = 100 - Math.round(((float) missed / BuiltInRegistries.SOUND_EVENT.size()) * 100.0F);
-                    LOGGER.error("Missed sound mappings: {} out of {} ({}% mapped)", missed, BuiltInRegistries.SOUND_EVENT.size(), mapped);
+                    if (missed > 0) {
+                        int mapped = 100 - (int) Math.ceil(((float) missed / BuiltInRegistries.SOUND_EVENT.size()) * 100.0F);
+                        LOGGER.error("Missed required sound mappings: {} out of {} ({}% mapped)", missed, BuiltInRegistries.SOUND_EVENT.size(), mapped);
+                    } else {
+                        LOGGER.info("All sound events were mapped successfully!");
+                    }
 
                     return saveFile(cache, mappings);
                 });
