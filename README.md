@@ -138,6 +138,7 @@ The generator generates the following data:
     - `items.json`: a map from Minecraft Java item to its respective Bedrock item (with some additional data).
     - `map_decorations.json`: a map from Minecraft Java map decoration type to its respective Bedrock type (optionally with an ARGB colour to apply).
     - `particles.json`: a map from Minecraft Java particle to its respective Bedrock identifier or event type.
+    - `particle_dust_colors.json`: an array of colours (represented as array of 3 floats, RGB), one for each block state's `minecraft:falling_dust` particle.
     - `resolvable_item_data_components.json`: listing default data components for all of Minecraft Java's items, for components that hold data-driven content.
     - `sounds.json`: a map from Minecraft Java sound to its respective Bedrock identifier or event type.
     - `util.json`: holding various small data exported from Minecraft Java.
