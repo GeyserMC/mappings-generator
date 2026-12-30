@@ -29,7 +29,7 @@
     "mappings/util.json": 261276379,
     "mcpl/data/networkCodec.nbt": -1212504549,
     "mcpl/data/networkTags.nbt": 42860404,
-    "mcpl/javaclass/ClientboundBlockEventPacket.java": -1967915851,
+    "mcpl/javaclass/ClientboundBlockEventPacket.java": -1224113440,
     "mcpl/javaclass/enum/BlockEntityType.java": -1321989685,
     "mcpl/javaclass/enum/BuiltinSound.java": -324170886,
     "mcpl/javaclass/enum/CommandParser.java": -2093613333,

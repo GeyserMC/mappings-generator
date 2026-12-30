@@ -35,6 +35,7 @@ public final class ClientboundBlockEventPacketGenerator extends MappingsGenerato
         builder.append(format("COPPER_CHEST_LOWER", Blocks.COPPER_CHEST.asList().getFirst()));
         builder.append(format("COPPER_CHEST_HIGHER", Blocks.COPPER_CHEST.asList().getLast()));
         builder.append(format(Blocks.DECORATED_POT));
+        builder.append(format(Blocks.POTENT_SULFUR));
 
         return saveFile(cache, builder.toString());
     }
